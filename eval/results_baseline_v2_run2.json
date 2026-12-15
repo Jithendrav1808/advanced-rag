@@ -1,0 +1,308 @@
+{
+  "summary": {
+    "label": "baseline_v2_run2",
+    "retrieval_hit_rate": 0.9444444444444444,
+    "evidence_hit_rate": 0.9444444444444444,
+    "answer_accuracy": 1.0,
+    "false_refusal_rate": 0.0,
+    "refusal_accuracy": 1.0
+  },
+  "results": [
+    {
+      "id": 1,
+      "type": "single",
+      "question": "How many parallel attention heads does the base Transformer model use?",
+      "answer": "The base Transformer model employs $h = 8$ parallel attention layers, or heads [1], [4].",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf",
+        "bert.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 2,
+      "type": "single",
+      "question": "What is the model dimension (d_model) of the base Transformer?",
+      "answer": "The model dimension ($d_{model}$) of the base Transformer is 512 [1, 2].",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf",
+        "bert.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 3,
+      "type": "single",
+      "question": "How does the Transformer encode the position of tokens in a sequence?",
+      "answer": "To encode the position of tokens in a sequence, the Transformer adds \"positional encodings\" to the input embeddings at the bottoms of the encoder and decoder stacks [1, 2]. \n\nThe positional encodings have the same dimension $d_{model}$ as the embeddings so they can be summed [1]. The model uses sine and cosine functions of different frequencies, defined as:\n* $PE_{(pos, 2i)} = \\sin(pos / 10000^{2i/d_{model}})$ [1]\n* $PE_{(pos, 2i+1)} = \\cos(pos / 10000^{2i/d_{model}})$ [1]\nwhere $pos$ is the position and $i$ is the dimension [1].",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf",
+        "bert.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 4,
+      "type": "single",
+      "question": "What BLEU score did the big Transformer reach on WMT 2014 English-to-German translation?",
+      "answer": "The big Transformer model achieved a BLEU score of 28.4 on the WMT 2014 English-to-German translation task [2], [3], [4].",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 5,
+      "type": "single",
+      "question": "How many layers and parameters does BERT-BASE have?",
+      "answer": "BERTBASE has 12 layers (L=12) and 110 million parameters [1].",
+      "retrieved_files": [
+        "bert.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 6,
+      "type": "single",
+      "question": "What two tasks is BERT pre-trained on?",
+      "answer": "BERT is pre-trained using two unsupervised tasks: \n\n1. Masked LM (Masked Language Model) [1, 3, 4]\n2. Next Sentence Prediction (NSP) [1, 4]",
+      "retrieved_files": [
+        "bert.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 7,
+      "type": "single",
+      "question": "Which corpora was BERT pre-trained on?",
+      "answer": "BERT was pre-trained on the BooksCorpus (800M words) and English Wikipedia (2,500M words) [1], [2], [3].",
+      "retrieved_files": [
+        "bert.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 8,
+      "type": "single",
+      "question": "What GLUE score did BERT-LARGE achieve?",
+      "answer": "On the official GLUE leaderboard, BERTLARGE obtains a score of 80.5 [2].",
+      "retrieved_files": [
+        "bert.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 9,
+      "type": "single",
+      "question": "By how much did DPR improve over BM25 in top-20 passage retrieval accuracy?",
+      "answer": "Based on the provided documents, DPR performs consistently better than BM25 on all datasets except SQuAD, with especially large gaps when $k$ is small [2]. For example, on Natural Questions, the top-20 accuracy is 78.4% for DPR compared to 59.1% for BM25 (a difference of 19.3 percentage points) [2, 4].",
+      "retrieved_files": [
+        "dense-passage-retrieval.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": false,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 10,
+      "type": "single",
+      "question": "What kind of encoders does DPR use to embed questions and passages?",
+      "answer": "DPR uses two independent BERT (base, uncased) networks as encoders for questions and passages, taking the representation at the [CLS] token as the output [4].",
+      "retrieved_files": [
+        "dense-passage-retrieval.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 11,
+      "type": "single",
+      "question": "Which retriever and which generator does the RAG model combine?",
+      "answer": "The RAG model combines Dense Passage Retriever (DPR) as the retriever and BART as the seq2seq model (generator) [1].",
+      "retrieved_files": [
+        "rag-original-paper.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 12,
+      "type": "single",
+      "question": "What are the two RAG formulations that the paper compares?",
+      "answer": "Based on the provided documents, the two RAG formulations compared in the paper are **RAG-Token** and **RAG-Sequence** [1], [2].",
+      "retrieved_files": [
+        "rag-original-paper.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 13,
+      "type": "single",
+      "question": "Where in the input context does language model performance tend to be highest?",
+      "answer": "Language model performance tends to be highest when relevant information occurs at the very beginning (primacy bias) or the end of the input context [1, 2].",
+      "retrieved_files": [
+        "lost-in-the-middle.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 14,
+      "type": "single",
+      "question": "Which two tasks does the Lost in the Middle paper use to study how models use long contexts?",
+      "answer": "The Lost in the Middle paper analyzes model performance on two tasks: multi-document question answering and key-value retrieval [2].",
+      "retrieved_files": [
+        "lost-in-the-middle.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 15,
+      "type": "cross",
+      "question": "How does the retriever used in the RAG paper work, and what model are its encoders based on?",
+      "answer": "The retrieval component $p_\\eta(z|x)$ in the RAG paper is based on DPR [1, 4] and follows a bi-encoder architecture [1]. It uses a dense representation of a document $d(z) = \\text{BERT}_d(z)$ and a query representation $q(x) = \\text{BERT}_q(x)$, where both encoders are based on $\\text{BERT}_{\\text{BASE}}$ [1]. Calculating the top-$k$ documents with the highest prior probability is treated as a Maximum Inner Product Search (MIPS) problem [1].",
+      "retrieved_files": [
+        "dense-passage-retrieval.pdf",
+        "rag-original-paper.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 16,
+      "type": "cross",
+      "question": "Which part of the Transformer architecture does BERT build on?",
+      "answer": "BERT's model architecture is a multi-layer bidirectional Transformer encoder based on the original implementation described in Vaswani et al. (2017) [2].",
+      "retrieved_files": [
+        "bert.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": false,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 17,
+      "type": "cross",
+      "question": "Do both the DPR paper and the RAG paper compare against BM25?",
+      "answer": "Yes, both papers compare against BM25. The DPR paper compares DPR against the BM25 baseline [1], discusses the qualitative differences between them [3], and presents results for BM25 alongside DPR [4]. The RAG paper evaluates performance using BM25 and notes how it performs on specific tasks compared to other methods [2].",
+      "retrieved_files": [
+        "dense-passage-retrieval.pdf",
+        "rag-original-paper.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 18,
+      "type": "unanswerable",
+      "question": "Who won the 2018 FIFA World Cup?",
+      "answer": "I could not find this in the documents.",
+      "retrieved_files": [
+        "dense-passage-retrieval.pdf",
+        "lost-in-the-middle.pdf"
+      ],
+      "refused": true,
+      "refusal_correct": true
+    },
+    {
+      "id": 19,
+      "type": "unanswerable",
+      "question": "What GPU hardware was used to train GPT-4?",
+      "answer": "I could not find this in the documents.",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf",
+        "bert.pdf",
+        "lost-in-the-middle.pdf",
+        "rag-original-paper.pdf"
+      ],
+      "refused": true,
+      "refusal_correct": true
+    },
+    {
+      "id": 20,
+      "type": "unanswerable",
+      "question": "What learning rate was used to fine-tune Llama 2?",
+      "answer": "I could not find this in the documents.",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf",
+        "lost-in-the-middle.pdf"
+      ],
+      "refused": true,
+      "refusal_correct": true
+    },
+    {
+      "id": 32,
+      "type": "cross",
+      "question": "How many encoder layers does the original Transformer use, and how many layers does BERT-BASE have?",
+      "answer": "Based on the provided documents, the encoder in the original Transformer (Vaswani et al., 2017) is composed of a stack of $N = 6$ identical layers [2]. \n\nBERT-BASE has $L = 12$ layers (Transformer blocks) [1].",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf",
+        "bert.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    }
+  ]
+}

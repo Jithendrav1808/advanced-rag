@@ -39,6 +39,10 @@ for q in QUESTIONS:
     else:
         needed = set(q["expected_sources"])
         row["retrieval_hit"] = needed.issubset(retrieved)
+
+        context = " ".join(s["text"] for s in out["sources"]).lower()
+        row["evidence_hit"] = all(k.lower() in context for k in q["keywords"])
+
         found = [k for k in q["keywords"] if k.lower() in text.lower()]
         row["answer_score"] = 0.0 if refused else len(found) / len(q["keywords"])
         row["missing_keywords"] = [k for k in q["keywords"] if k not in found]
@@ -51,6 +55,7 @@ unans = [r for r in results if r["type"] == "unanswerable"]
 summary = {
     "label": LABEL,
     "retrieval_hit_rate": sum(r["retrieval_hit"] for r in ans) / len(ans),
+    "evidence_hit_rate": sum(r["evidence_hit"] for r in ans) / len(ans),
     "answer_accuracy": sum(r["answer_score"] for r in ans) / len(ans),
     "false_refusal_rate": sum(r["refused"] for r in ans) / len(ans),
     "refusal_accuracy": sum(r["refusal_correct"] for r in unans) / len(unans),
@@ -66,6 +71,6 @@ for k, v in summary.items():
 
 print("\nQuestions to look at:")
 for r in ans:
-    if not r["retrieval_hit"] or r["answer_score"] < 1:
-        print(f"  #{r['id']}: hit={r['retrieval_hit']} score={r['answer_score']:.1f} "
-              f"missing={r['missing_keywords']}")
+    if not r["retrieval_hit"] or not r["evidence_hit"] or r["answer_score"] < 1:
+        print(f"  #{r['id']}: files={r['retrieval_hit']} evidence={r['evidence_hit']} "
+              f"score={r['answer_score']:.1f} missing={r['missing_keywords']}")

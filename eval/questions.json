@@ -1,22 +1,358 @@
 [
-  {"id": 1, "type": "single", "question": "How many parallel attention heads does the base Transformer model use?", "expected_sources": ["attention-is-all-you-need.pdf"], "keywords": ["8"]},
-  {"id": 2, "type": "single", "question": "What is the model dimension (d_model) of the base Transformer?", "expected_sources": ["attention-is-all-you-need.pdf"], "keywords": ["512"]},
-  {"id": 3, "type": "single", "question": "How does the Transformer encode the position of tokens in a sequence?", "expected_sources": ["attention-is-all-you-need.pdf"], "keywords": ["sine", "cosine"]},
-  {"id": 4, "type": "single", "question": "What BLEU score did the big Transformer reach on WMT 2014 English-to-German translation?", "expected_sources": ["attention-is-all-you-need.pdf"], "keywords": ["28.4"]},
-  {"id": 5, "type": "single", "question": "How many layers and parameters does BERT-BASE have?", "expected_sources": ["bert.pdf"], "keywords": ["12", "110"]},
-  {"id": 6, "type": "single", "question": "What two tasks is BERT pre-trained on?", "expected_sources": ["bert.pdf"], "keywords": ["masked", "next sentence"]},
-  {"id": 7, "type": "single", "question": "Which corpora was BERT pre-trained on?", "expected_sources": ["bert.pdf"], "keywords": ["BooksCorpus", "Wikipedia"]},
-  {"id": 8, "type": "single", "question": "What GLUE score did BERT-LARGE achieve?", "expected_sources": ["bert.pdf"], "keywords": ["80.5"]},
-  {"id": 9, "type": "single", "question": "By how much did DPR improve over BM25 in top-20 passage retrieval accuracy?", "expected_sources": ["dense-passage-retrieval.pdf"], "keywords": ["9", "19"]},
-  {"id": 10, "type": "single", "question": "What kind of encoders does DPR use to embed questions and passages?", "expected_sources": ["dense-passage-retrieval.pdf"], "keywords": ["BERT"]},
-  {"id": 11, "type": "single", "question": "Which retriever and which generator does the RAG model combine?", "expected_sources": ["rag-original-paper.pdf"], "keywords": ["DPR", "BART"]},
-  {"id": 12, "type": "single", "question": "What are the two RAG formulations that the paper compares?", "expected_sources": ["rag-original-paper.pdf"], "keywords": ["RAG-Sequence", "RAG-Token"]},
-  {"id": 13, "type": "single", "question": "Where in the input context does language model performance tend to be highest?", "expected_sources": ["lost-in-the-middle.pdf"], "keywords": ["beginning", "end"]},
-  {"id": 14, "type": "single", "question": "Which two tasks does the Lost in the Middle paper use to study how models use long contexts?", "expected_sources": ["lost-in-the-middle.pdf"], "keywords": ["multi-document", "key-value"]},
-  {"id": 15, "type": "cross", "question": "How does the retriever used in the RAG paper work, and what model are its encoders based on?", "expected_sources": ["rag-original-paper.pdf", "dense-passage-retrieval.pdf"], "keywords": ["DPR", "BERT"]},
-  {"id": 16, "type": "cross", "question": "Which part of the Transformer architecture does BERT build on?", "expected_sources": ["bert.pdf", "attention-is-all-you-need.pdf"], "keywords": ["encoder"]},
-  {"id": 17, "type": "cross", "question": "Do both the DPR paper and the RAG paper compare against BM25?", "expected_sources": ["dense-passage-retrieval.pdf", "rag-original-paper.pdf"], "keywords": ["BM25"]},
-  {"id": 18, "type": "unanswerable", "question": "Who won the 2018 FIFA World Cup?", "expected_sources": [], "keywords": []},
-  {"id": 19, "type": "unanswerable", "question": "What GPU hardware was used to train GPT-4?", "expected_sources": [], "keywords": []},
-  {"id": 20, "type": "unanswerable", "question": "What learning rate was used to fine-tune Llama 2?", "expected_sources": [], "keywords": []}
+  {
+    "id": 1,
+    "type": "single",
+    "question": "How many parallel attention heads does the base Transformer model use?",
+    "expected_sources": [
+      "attention-is-all-you-need.pdf"
+    ],
+    "keywords": [
+      "8"
+    ]
+  },
+  {
+    "id": 2,
+    "type": "single",
+    "question": "What is the model dimension (d_model) of the base Transformer?",
+    "expected_sources": [
+      "attention-is-all-you-need.pdf"
+    ],
+    "keywords": [
+      "512"
+    ]
+  },
+  {
+    "id": 3,
+    "type": "single",
+    "question": "How does the Transformer encode the position of tokens in a sequence?",
+    "expected_sources": [
+      "attention-is-all-you-need.pdf"
+    ],
+    "keywords": [
+      "sine",
+      "cosine"
+    ]
+  },
+  {
+    "id": 4,
+    "type": "single",
+    "question": "What BLEU score did the big Transformer reach on WMT 2014 English-to-German translation?",
+    "expected_sources": [
+      "attention-is-all-you-need.pdf"
+    ],
+    "keywords": [
+      "28.4"
+    ]
+  },
+  {
+    "id": 5,
+    "type": "single",
+    "question": "How many layers and parameters does BERT-BASE have?",
+    "expected_sources": [
+      "bert.pdf"
+    ],
+    "keywords": [
+      "12",
+      "110"
+    ]
+  },
+  {
+    "id": 6,
+    "type": "single",
+    "question": "What two tasks is BERT pre-trained on?",
+    "expected_sources": [
+      "bert.pdf"
+    ],
+    "keywords": [
+      "masked",
+      "next sentence"
+    ]
+  },
+  {
+    "id": 7,
+    "type": "single",
+    "question": "Which corpora was BERT pre-trained on?",
+    "expected_sources": [
+      "bert.pdf"
+    ],
+    "keywords": [
+      "BooksCorpus",
+      "Wikipedia"
+    ]
+  },
+  {
+    "id": 8,
+    "type": "single",
+    "question": "What GLUE score did BERT-LARGE achieve?",
+    "expected_sources": [
+      "bert.pdf"
+    ],
+    "keywords": [
+      "80.5"
+    ]
+  },
+  {
+    "id": 9,
+    "type": "single",
+    "question": "What top-20 retrieval accuracy did DPR and BM25 achieve on the Natural Questions dataset?",
+    "expected_sources": [
+      "dense-passage-retrieval.pdf"
+    ],
+    "keywords": [
+      "78.4",
+      "59.1"
+    ]
+  },
+  {
+    "id": 10,
+    "type": "single",
+    "question": "What kind of encoders does DPR use to embed questions and passages?",
+    "expected_sources": [
+      "dense-passage-retrieval.pdf"
+    ],
+    "keywords": [
+      "BERT"
+    ]
+  },
+  {
+    "id": 11,
+    "type": "single",
+    "question": "Which retriever and which generator does the RAG model combine?",
+    "expected_sources": [
+      "rag-original-paper.pdf"
+    ],
+    "keywords": [
+      "DPR",
+      "BART"
+    ]
+  },
+  {
+    "id": 12,
+    "type": "single",
+    "question": "What are the two RAG formulations that the paper compares?",
+    "expected_sources": [
+      "rag-original-paper.pdf"
+    ],
+    "keywords": [
+      "RAG-Sequence",
+      "RAG-Token"
+    ]
+  },
+  {
+    "id": 13,
+    "type": "single",
+    "question": "Where in the input context does language model performance tend to be highest?",
+    "expected_sources": [
+      "lost-in-the-middle.pdf"
+    ],
+    "keywords": [
+      "beginning",
+      "end"
+    ]
+  },
+  {
+    "id": 14,
+    "type": "single",
+    "question": "Which two tasks does the Lost in the Middle paper use to study how models use long contexts?",
+    "expected_sources": [
+      "lost-in-the-middle.pdf"
+    ],
+    "keywords": [
+      "multi-document",
+      "key-value"
+    ]
+  },
+  {
+    "id": 15,
+    "type": "cross",
+    "question": "How does the retriever used in the RAG paper work, and what model are its encoders based on?",
+    "expected_sources": [
+      "rag-original-paper.pdf",
+      "dense-passage-retrieval.pdf"
+    ],
+    "keywords": [
+      "DPR",
+      "BERT"
+    ]
+  },
+  {
+    "id": 16,
+    "type": "cross",
+    "question": "Which part of the Transformer architecture does BERT build on?",
+    "expected_sources": [
+      "bert.pdf",
+      "attention-is-all-you-need.pdf"
+    ],
+    "keywords": [
+      "encoder"
+    ]
+  },
+  {
+    "id": 17,
+    "type": "cross",
+    "question": "Do both the DPR paper and the RAG paper compare against BM25?",
+    "expected_sources": [
+      "dense-passage-retrieval.pdf",
+      "rag-original-paper.pdf"
+    ],
+    "keywords": [
+      "BM25"
+    ]
+  },
+  {
+    "id": 18,
+    "type": "unanswerable",
+    "question": "Who won the 2018 FIFA World Cup?",
+    "expected_sources": [],
+    "keywords": []
+  },
+  {
+    "id": 19,
+    "type": "unanswerable",
+    "question": "What GPU hardware was used to train GPT-4?",
+    "expected_sources": [],
+    "keywords": []
+  },
+  {
+    "id": 20,
+    "type": "unanswerable",
+    "question": "What learning rate was used to fine-tune Llama 2?",
+    "expected_sources": [],
+    "keywords": []
+  },
+  {
+    "id": 21,
+    "type": "single",
+    "question": "What value of label smoothing was used when training the Transformer?",
+    "expected_sources": [
+      "attention-is-all-you-need.pdf"
+    ],
+    "keywords": [
+      "0.1"
+    ]
+  },
+  {
+    "id": 22,
+    "type": "single",
+    "question": "How many warmup steps does the Transformer learning rate schedule use?",
+    "expected_sources": [
+      "attention-is-all-you-need.pdf"
+    ],
+    "keywords": [
+      "4000"
+    ]
+  },
+  {
+    "id": 23,
+    "type": "single",
+    "question": "What GPUs were used to train the base Transformer models?",
+    "expected_sources": [
+      "attention-is-all-you-need.pdf"
+    ],
+    "keywords": [
+      "P100"
+    ]
+  },
+  {
+    "id": 24,
+    "type": "single",
+    "question": "What is the inner-layer dimensionality of the feed-forward networks in the Transformer?",
+    "expected_sources": [
+      "attention-is-all-you-need.pdf"
+    ],
+    "keywords": [
+      "2048"
+    ]
+  },
+  {
+    "id": 25,
+    "type": "single",
+    "question": "What size vocabulary does BERT use?",
+    "expected_sources": [
+      "bert.pdf"
+    ],
+    "keywords": [
+      "30,000"
+    ]
+  },
+  {
+    "id": 26,
+    "type": "single",
+    "question": "What are the hidden size and parameter count of BERT-LARGE?",
+    "expected_sources": [
+      "bert.pdf"
+    ],
+    "keywords": [
+      "1024",
+      "340M"
+    ]
+  },
+  {
+    "id": 27,
+    "type": "single",
+    "question": "What similarity function does DPR use between question and passage vectors?",
+    "expected_sources": [
+      "dense-passage-retrieval.pdf"
+    ],
+    "keywords": [
+      "dot product"
+    ]
+  },
+  {
+    "id": 28,
+    "type": "single",
+    "question": "Which library does DPR use to index passage vectors for fast search?",
+    "expected_sources": [
+      "dense-passage-retrieval.pdf"
+    ],
+    "keywords": [
+      "FAISS"
+    ]
+  },
+  {
+    "id": 29,
+    "type": "single",
+    "question": "Which Wikipedia dump does the RAG paper use as its knowledge source?",
+    "expected_sources": [
+      "rag-original-paper.pdf"
+    ],
+    "keywords": [
+      "December 2018"
+    ]
+  },
+  {
+    "id": 30,
+    "type": "single",
+    "question": "What shape does the performance curve take as the answer position changes in the context?",
+    "expected_sources": [
+      "lost-in-the-middle.pdf"
+    ],
+    "keywords": [
+      "U-shaped"
+    ]
+  },
+  {
+    "id": 31,
+    "type": "single",
+    "question": "What kind of keys and values does the key-value retrieval task use?",
+    "expected_sources": [
+      "lost-in-the-middle.pdf"
+    ],
+    "keywords": [
+      "UUID"
+    ]
+  },
+  {
+    "id": 32,
+    "type": "cross",
+    "question": "How many encoder layers does the original Transformer use, and how many layers does BERT-BASE have?",
+    "expected_sources": [
+      "attention-is-all-you-need.pdf",
+      "bert.pdf"
+    ],
+    "keywords": [
+      "6",
+      "12"
+    ]
+  }
 ]

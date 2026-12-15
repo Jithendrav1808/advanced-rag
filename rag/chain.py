@@ -40,9 +40,9 @@ def answer(question, k=4):
     if isinstance(text, list):  # some versions return a list of parts
         text = "".join(p if isinstance(p, str) else p.get("text", "") for p in text)
 
-    sources = [
+        sources = [
         {"n": i + 1, "file": d.metadata["source"], "page": d.metadata["page"],
-         "snippet": d.page_content[:200]}
+         "snippet": d.page_content[:200], "text": d.page_content}
         for i, d in enumerate(docs)
     ]
     return {"answer": text, "sources": sources}
