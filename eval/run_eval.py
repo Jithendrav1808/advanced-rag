@@ -6,6 +6,7 @@ from pathlib import Path
 from rag.chain import answer
 
 LABEL = sys.argv[1] if len(sys.argv) > 1 else "baseline"
+MODE = sys.argv[2] if len(sys.argv) > 2 else "vector"
 QUESTIONS = json.loads(Path("eval/questions.json").read_text(encoding="utf-8"))
 REFUSAL = "could not find"
 
@@ -13,7 +14,7 @@ REFUSAL = "could not find"
 def ask_with_retry(question):
     for _ in range(5):
         try:
-            return answer(question)
+            return answer(question, mode=MODE)
         except Exception as e:
             if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
                 print("  rate limit, waiting 60 s...")

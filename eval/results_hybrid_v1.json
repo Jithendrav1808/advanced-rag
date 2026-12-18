@@ -1,0 +1,667 @@
+{
+  "summary": {
+    "label": "hybrid_v1",
+    "retrieval_hit_rate": 0.975,
+    "evidence_hit_rate": 0.875,
+    "answer_accuracy": 0.8375,
+    "false_refusal_rate": 0.1,
+    "refusal_accuracy": 1.0
+  },
+  "results": [
+    {
+      "id": 1,
+      "type": "single",
+      "question": "How many parallel attention heads does the base Transformer model use?",
+      "answer": "Based on the provided documents, the model described in \"Attention Is All You Need\" employs $h = 8$ parallel attention layers, or heads [1]. (Note: For BERTBASE, which uses the Transformer architecture, the number of self-attention heads is $A = 12$ [4].)",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf",
+        "bert.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 2,
+      "type": "single",
+      "question": "What is the model dimension (d_model) of the base Transformer?",
+      "answer": "The model dimension ($d_{model}$) for the sub-layers and embedding layers is 512 [1].",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 3,
+      "type": "single",
+      "question": "How does the Transformer encode the position of tokens in a sequence?",
+      "answer": "I could not find this in the documents.",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf"
+      ],
+      "refused": true,
+      "retrieval_hit": true,
+      "evidence_hit": false,
+      "answer_score": 0.0,
+      "missing_keywords": [
+        "sine",
+        "cosine"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "single",
+      "question": "What BLEU score did the big Transformer reach on WMT 2014 English-to-German translation?",
+      "answer": "The big Transformer model reached a BLEU score of 28.4 on the WMT 2014 English-to-German translation task [1], [4].",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 5,
+      "type": "single",
+      "question": "How many layers and parameters does BERT-BASE have?",
+      "answer": "BERT-BASE has 12 layers ($L=12$) and a total of 110M parameters [1].",
+      "retrieved_files": [
+        "bert.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 6,
+      "type": "single",
+      "question": "What two tasks is BERT pre-trained on?",
+      "answer": "I could not find this in the documents.",
+      "retrieved_files": [
+        "bert.pdf"
+      ],
+      "refused": true,
+      "retrieval_hit": true,
+      "evidence_hit": false,
+      "answer_score": 0.0,
+      "missing_keywords": [
+        "masked",
+        "next sentence"
+      ]
+    },
+    {
+      "id": 7,
+      "type": "single",
+      "question": "Which corpora was BERT pre-trained on?",
+      "answer": "BERT is trained on the BooksCorpus (800M words) and Wikipedia (2,500M words) [2].",
+      "retrieved_files": [
+        "bert.pdf",
+        "roberta.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 8,
+      "type": "single",
+      "question": "What GLUE score did BERT-LARGE achieve?",
+      "answer": "On the official GLUE leaderboard, BERTLARGE obtains a score of 80.5 [1]. Additionally, Table 1 reports an \"Average\" GLUE test score of 82.1 for BERTLARGE [4].",
+      "retrieved_files": [
+        "bert.pdf",
+        "roberta.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 9,
+      "type": "single",
+      "question": "What top-20 retrieval accuracy did DPR and BM25 achieve on the Natural Questions dataset?",
+      "answer": "Based on the provided documents, the top-20 retrieval accuracy on the Natural Questions dataset (test set) is 78.4% for DPR (trained on a single dataset) and 59.1% for the BM25 baseline [2, 4].",
+      "retrieved_files": [
+        "dense-passage-retrieval.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 10,
+      "type": "single",
+      "question": "What kind of encoders does DPR use to embed questions and passages?",
+      "answer": "DPR uses two independent BERT (base, uncased) networks as encoders to embed questions and passages, taking the representation at the [CLS] token as the output [4].",
+      "retrieved_files": [
+        "dense-passage-retrieval.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 11,
+      "type": "single",
+      "question": "Which retriever and which generator does the RAG model combine?",
+      "answer": "The RAG model combines a retriever (Dense Passage Retriever, or DPR) and a generator (BART, specifically BART-large) [1, 2, 3].",
+      "retrieved_files": [
+        "rag-original-paper.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 12,
+      "type": "single",
+      "question": "What are the two RAG formulations that the paper compares?",
+      "answer": "I could not find this in the documents.",
+      "retrieved_files": [
+        "rag-original-paper.pdf"
+      ],
+      "refused": true,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 0.0,
+      "missing_keywords": [
+        "RAG-Sequence",
+        "RAG-Token"
+      ]
+    },
+    {
+      "id": 13,
+      "type": "single",
+      "question": "Where in the input context does language model performance tend to be highest?",
+      "answer": "Language model performance tends to be highest when relevant information occurs at the very beginning or at the end of the input context [1], [2].",
+      "retrieved_files": [
+        "lost-in-the-middle.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 14,
+      "type": "single",
+      "question": "Which two tasks does the Lost in the Middle paper use to study how models use long contexts?",
+      "answer": "The paper analyzes the performance of language models on two tasks: multi-document question answering and key-value retrieval [1].",
+      "retrieved_files": [
+        "lost-in-the-middle.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 15,
+      "type": "cross",
+      "question": "How does the retriever used in the RAG paper work, and what model are its encoders based on?",
+      "answer": "Based on the provided documents, the retrieval component of RAG is based on DPR (Dense Passage Retriever) [2], which follows a bi-encoder architecture [2]. It calculates the list of top-$k$ documents with the highest prior probability, which is a Maximum Inner Product Search (MIPS) problem that can be approximately solved in sub-linear time [2]. The retriever's encoders are based on $\\text{BERT}_{\\text{BASE}}$ (specifically, one document encoder $d(z) = \\text{BERT}_d(z)$ and one query encoder $q(x) = \\text{BERT}_q(x)$) [2].",
+      "retrieved_files": [
+        "dense-passage-retrieval.pdf",
+        "rag-original-paper.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 16,
+      "type": "cross",
+      "question": "Which part of the Transformer architecture does BERT build on?",
+      "answer": "BERT's model architecture is a multi-layer bidirectional Transformer encoder based on the original implementation described in Vaswani et al. (2017) [2], [3].",
+      "retrieved_files": [
+        "bert.pdf",
+        "roberta.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": false,
+      "evidence_hit": false,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 17,
+      "type": "cross",
+      "question": "Do both the DPR paper and the RAG paper compare against BM25?",
+      "answer": "Yes, both papers compare against BM25. The DPR paper presents results for BM25 and compares its dense passage retriever against BM25 [2, 3], while the RAG paper includes a task (FEVER) where BM25 performs best [4].",
+      "retrieved_files": [
+        "colbert.pdf",
+        "dense-passage-retrieval.pdf",
+        "rag-original-paper.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 18,
+      "type": "unanswerable",
+      "question": "Who won the 2018 FIFA World Cup?",
+      "answer": "I could not find this in the documents.",
+      "retrieved_files": [
+        "lost-in-the-middle.pdf",
+        "rag-original-paper.pdf",
+        "self-rag.pdf"
+      ],
+      "refused": true,
+      "refusal_correct": true
+    },
+    {
+      "id": 19,
+      "type": "unanswerable",
+      "question": "What GPU hardware was used to train GPT-4?",
+      "answer": "I could not find this in the documents.",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf",
+        "colbert.pdf",
+        "self-rag.pdf"
+      ],
+      "refused": true,
+      "refusal_correct": true
+    },
+    {
+      "id": 20,
+      "type": "unanswerable",
+      "question": "What learning rate was used to fine-tune Llama 2?",
+      "answer": "I could not find this in the documents.",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf",
+        "bert.pdf",
+        "roberta.pdf",
+        "self-rag.pdf"
+      ],
+      "refused": true,
+      "refusal_correct": true
+    },
+    {
+      "id": 21,
+      "type": "single",
+      "question": "What value of label smoothing was used when training the Transformer?",
+      "answer": "During training, a label smoothing value of $\\epsilon_{ls} = 0.1$ was used [1].",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 22,
+      "type": "single",
+      "question": "How many warmup steps does the Transformer learning rate schedule use?",
+      "answer": "The Transformer learning rate schedule uses 4,000 warmup steps [1].",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf",
+        "bert.pdf",
+        "roberta.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 0.0,
+      "missing_keywords": [
+        "4000"
+      ]
+    },
+    {
+      "id": 23,
+      "type": "single",
+      "question": "What GPUs were used to train the base Transformer models?",
+      "answer": "The base Transformer models were trained on NVIDIA P100 GPUs (specifically, on one machine with 8 NVIDIA P100 GPUs) [1], [4].",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 24,
+      "type": "single",
+      "question": "What is the inner-layer dimensionality of the feed-forward networks in the Transformer?",
+      "answer": "The inner-layer dimensionality of the feed-forward networks is $d_{ff} = 2048$ [1], [2].",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 25,
+      "type": "single",
+      "question": "What size vocabulary does BERT use?",
+      "answer": "The original BERT implementation uses a vocabulary size of 30,000 tokens (or a character-level BPE vocabulary of size 30K) [1], [2].",
+      "retrieved_files": [
+        "bert.pdf",
+        "roberta.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 26,
+      "type": "single",
+      "question": "What are the hidden size and parameter count of BERT-LARGE?",
+      "answer": "For BERT-LARGE, the hidden size (H) is 1024 and the total parameter count is 340M [1].",
+      "retrieved_files": [
+        "bert.pdf",
+        "roberta.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 27,
+      "type": "single",
+      "question": "What similarity function does DPR use between question and passage vectors?",
+      "answer": "DPR defines the similarity between the question and the passage using the dot product of their vectors [1]. Additionally, experiments were conducted using Euclidean distance (L2) as an alternative similarity function [2, 3].",
+      "retrieved_files": [
+        "dense-passage-retrieval.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 28,
+      "type": "single",
+      "question": "Which library does DPR use to index passage vectors for fast search?",
+      "answer": "DPR uses FAISS (specifically, the FAISS in-memory index for real-valued vectors) to achieve run-time efficiency for passage retrieval [4].",
+      "retrieved_files": [
+        "dense-passage-retrieval.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 29,
+      "type": "single",
+      "question": "Which Wikipedia dump does the RAG paper use as its knowledge source?",
+      "answer": "Based on the provided documents, the RAG experiments use a single Wikipedia dump for their non-parametric knowledge source, specifically the December 2018 dump [1]. Additionally, to demonstrate index hot-swapping, the paper also mentions building an index using an older DrQA Wikipedia dump from December 2016 [3].",
+      "retrieved_files": [
+        "rag-original-paper.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 30,
+      "type": "single",
+      "question": "What shape does the performance curve take as the answer position changes in the context?",
+      "answer": "As the position of relevant information in the input context changes (when evaluated on sequences longer than those seen during training), the performance curve takes a U-shaped form, meaning performance is higher when the relevant information is at the beginning or end of the input context compared to the middle [1, 2, 4].",
+      "retrieved_files": [
+        "lost-in-the-middle.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 31,
+      "type": "single",
+      "question": "What kind of keys and values does the key-value retrieval task use?",
+      "answer": "The key-value retrieval task uses unique, randomly-generated UUIDs for each of the keys and values [1], [3].",
+      "retrieved_files": [
+        "lost-in-the-middle.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 32,
+      "type": "cross",
+      "question": "How many encoder layers does the original Transformer use, and how many layers does BERT-BASE have?",
+      "answer": "Based on the provided documents, the original Transformer encoder is composed of a stack of $N = 6$ identical layers [1]. BERT-BASE has $L = 12$ layers (Transformer blocks) [2].",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf",
+        "bert.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 33,
+      "type": "single",
+      "question": "How much text data was RoBERTa pretrained on?",
+      "answer": "RoBERTa was pretrained on a total of over 160GB of uncompressed text [3], [4].",
+      "retrieved_files": [
+        "roberta.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 34,
+      "type": "single",
+      "question": "Which BERT pretraining objective does RoBERTa remove?",
+      "answer": "Based on the provided documents, RoBERTa removes the next sentence prediction (NSP) objective [1], [2].",
+      "retrieved_files": [
+        "roberta.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": false,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 35,
+      "type": "single",
+      "question": "What score did RoBERTa reach on the public GLUE leaderboard?",
+      "answer": "RoBERTa achieved a score of 88.5 on the public GLUE leaderboard [1], [4].",
+      "retrieved_files": [
+        "roberta.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 36,
+      "type": "single",
+      "question": "What is Sentence-BERT's default pooling strategy for building a sentence embedding?",
+      "answer": "Sentence-BERT's default pooling strategy is MEAN [1].",
+      "retrieved_files": [
+        "sentence-bert.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 37,
+      "type": "single",
+      "question": "How long does BERT need to find the most similar pair among 10,000 sentences, compared with Sentence-BERT?",
+      "answer": "BERT requires about 65 hours (or approximately 50 million inference computations) to find the most similar pair in a collection of 10,000 sentences [1, 2, 4]. In contrast, Sentence-BERT (SBERT) reduces this to the computation of 10,000 sentence embeddings in about 5 seconds, plus approximately 0.01 seconds for computing cosine-similarity [1].",
+      "retrieved_files": [
+        "sentence-bert.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 38,
+      "type": "single",
+      "question": "What operation does ColBERT use to score a query against a document from their token embeddings?",
+      "answer": "To score a query against a document, ColBERT computes the sum of the maximum dot-products between the embeddings of the query tokens and the document tokens [3]. Specifically, this is calculated using the formula:\n$$S_{q,d} := \\sum_{i \\in [|E_q|]} \\max_{j \\in [|E_d|]} E_{qi} \\cdot E_{dj}^T$$ [3]",
+      "retrieved_files": [
+        "colbert.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": false,
+      "answer_score": 0.0,
+      "missing_keywords": [
+        "MaxSim"
+      ]
+    },
+    {
+      "id": 39,
+      "type": "single",
+      "question": "What does HyDE generate from a query before retrieval, and which encoder does it use to embed it?",
+      "answer": "HyDE generates an intermediate hypothetical document (or a document that answers the question) from a query [1, 2]. It then uses an unsupervised contrastive encoder (such as a dense encoder) to encode this document into an embedding vector [1, 2].",
+      "retrieved_files": [
+        "hyde.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 0.5,
+      "missing_keywords": [
+        "Contriever"
+      ]
+    },
+    {
+      "id": 40,
+      "type": "single",
+      "question": "What special tokens does Self-RAG use to control retrieval and critique its own output?",
+      "answer": "Based on the provided documents, SELF-RAG uses reflection tokens (which include critique tokens) to control generation and evaluate its own output [1, 2, 3]. Specifically, Table 1 outlines four types of reflection tokens used:\n\n1. **Retrieve**: Decides when to retrieve with $R$ (output values: `{yes, no, continue}`) [4].\n2. **ISREL**: Evaluates if a passage $d$ provides useful information to solve input $x$ (output values: `{relevant, irrelevant}`) [4].\n3. **ISSUP**: Evaluates if verification-worthy statements in output $y$ are supported by passage $d$ (output values: `{fully supported, partially supported, no support}`) [4].\n4. **ISUSE**: Evaluates if output $y$ is a useful response to input $x$ (output values: `{5, 4, 3, 2, 1}`) [4].",
+      "retrieved_files": [
+        "self-rag.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 41,
+      "type": "single",
+      "question": "Which technique lets a model know the order of tokens without recurrence or convolution?",
+      "answer": "To make use of the order of the sequence without recurrence or convolution, the model injects information about the relative or absolute position of the tokens by adding \"positional encodings\" to the input embeddings at the bottoms of the encoder and decoder stacks [1].",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 42,
+      "type": "single",
+      "question": "What is the purpose of the [SEP] token in BERT's input?",
+      "answer": "The [SEP] token is used in BERT's input to separate sentences (such as sentence pairs or a question and an answer) [1], [3], [4].",
+      "retrieved_files": [
+        "bert.pdf"
+      ],
+      "refused": false,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 1.0,
+      "missing_keywords": []
+    },
+    {
+      "id": 43,
+      "type": "cross",
+      "question": "Which pretrained encoder do both ColBERT and DPR build on?",
+      "answer": "I could not find this in the documents.",
+      "retrieved_files": [
+        "colbert.pdf",
+        "dense-passage-retrieval.pdf"
+      ],
+      "refused": true,
+      "retrieval_hit": true,
+      "evidence_hit": true,
+      "answer_score": 0.0,
+      "missing_keywords": [
+        "BERT"
+      ]
+    },
+    {
+      "id": 44,
+      "type": "unanswerable",
+      "question": "How many parameters does the Mamba state space model have?",
+      "answer": "I could not find this in the documents.",
+      "retrieved_files": [
+        "attention-is-all-you-need.pdf",
+        "bert.pdf",
+        "rag-original-paper.pdf"
+      ],
+      "refused": true,
+      "refusal_correct": true
+    },
+    {
+      "id": 45,
+      "type": "unanswerable",
+      "question": "Who is the current CEO of OpenAI?",
+      "answer": "I could not find this in the documents.",
+      "retrieved_files": [
+        "hyde.pdf",
+        "self-rag.pdf"
+      ],
+      "refused": true,
+      "refusal_correct": true
+    }
+  ]
+}
