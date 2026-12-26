@@ -63,3 +63,12 @@ def rrf(ranked_lists, c=60):
 def hybrid_search(query, k=4, pool=20):
     fused = rrf([vector_search(query, k=pool), bm25_search(query, k=pool)])
     return fused[:k]
+
+def hybrid_rerank_search(query, k=4, pool=20):
+    if "reranker" not in _cache:
+        from sentence_transformers import CrossEncoder
+        _cache["reranker"] = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
+    fused = rrf([vector_search(query, k=pool), bm25_search(query, k=pool)])
+    scores = _cache["reranker"].predict([(query, d.page_content) for d in fused])
+    order = sorted(range(len(fused)), key=lambda i: scores[i], reverse=True)
+    return [fused[i] for i in order[:k]]

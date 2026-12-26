@@ -6,3 +6,4 @@ langchain-chroma
 chromadb
 pymupdf
 python-dotenv
+sentence-transformers
