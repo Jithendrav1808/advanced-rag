@@ -1,93 +1,47 @@
-PS C:\Users\jithu10\OneDrive\Desktop\advanced-rag\rag-system> Get-Content ask.py, rag\ingest.py
-from rag.chain import answer
+# Advanced RAG: Multi-Document Intelligence System
 
-question = input("Ask a question: ")
-result = answer(question)
+Ask questions across 10 AI research papers and get answers with file and page citations. Built with LangChain, Gemini and ChromaDB.
 
-print("\nANSWER:\n", result["answer"])
+## How it works
 
-if "could not find" not in result["answer"].lower():
-    print("\nSOURCES:")
-    for s in result["sources"]:
-        print(f"[{s['n']}] {s['file']} (page {s['page']})")
-import time
-from pathlib import Path
-from dotenv import load_dotenv
-from langchain_community.document_loaders import PyMuPDFLoader
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
-from langchain_chroma import Chroma
+1. **Ingest:** PDFs are read page by page with PyMuPDF and split into 1000-character chunks with 150-character overlap (747 chunks).
+2. **Index:** Chunks are embedded with `gemini-embedding-001` and stored in ChromaDB. Indexing is resumable and waits when it hits rate limits.
+3. **Retrieve:** The top 4 chunks are found by vector search. Hybrid search (BM25 + vector with Reciprocal Rank Fusion) is also available.
+4. **Answer:** `gemini-3.5-flash-lite` answers using only the retrieved context, and the sources are listed.
 
-load_dotenv()
+## Setup (Windows PowerShell)
 
-DATA_DIR = Path("data")
-CHROMA_DIR = "chroma_db"
-EMBED_MODEL = "models/gemini-embedding-001"
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
+Create a `.env` file in the project folder:
 
-def load_pdfs():
-    docs = []
-    for pdf in sorted(DATA_DIR.glob("*.pdf")):
-        pages = PyMuPDFLoader(str(pdf)).load()
-        for p in pages:
-            p.metadata["source"] = pdf.name
-            p.metadata["page"] = p.metadata.get("page", 0) + 1  # 1-indexed
-        docs.extend(pages)
-        print(f"Loaded {pdf.name}: {len(pages)} pages")
-    return docs
+```
+GOOGLE_API_KEY=your_key_here
+```
 
+The papers are in the `data` folder. Build the index, then ask a question:
 
-def chunk(docs):
-    splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=150)
-    chunks = splitter.split_documents(docs)
-    print(f"Created {len(chunks)} chunks")
-    return chunks
+```powershell
+python rag\ingest.py
+python ask.py
+```
 
+## Retrieval experiments
 
-def build_index(chunks, batch_size=20, pause=15):
-    embeddings = GoogleGenerativeAIEmbeddings(model=EMBED_MODEL)
-    db = Chroma(persist_directory=CHROMA_DIR, embedding_function=embeddings)
+Tested on a 45-question benchmark.
 
-    # Fixed IDs make the run resumable: already-stored chunks are skipped
-    ids = [f"chunk-{i}" for i in range(len(chunks))]
-    existing = set(db.get()["ids"])
-    todo = [(ids[i], chunks[i]) for i in range(len(chunks)) if ids[i] not in existing]
-    print(f"{len(existing)} already indexed, {len(todo)} to go")
+| Method | Retrieval | Evidence | Answer accuracy (rescored) |
+|---|---|---|---|
+| Vector search (default) | 95% | 95% | 95.0% |
+| Hybrid (BM25 + vector, RRF) | 98% | 88% | 86.2% |
 
-    for start in range(0, len(todo), batch_size):
-        batch = todo[start:start + batch_size]
-        batch_ids = [b[0] for b in batch]
-        batch_docs = [b[1] for b in batch]
-        for attempt in range(5):
-            try:
-                db.add_documents(batch_docs, ids=batch_ids)
-                break
-            except Exception as e:
-                if "429" in str(e) or "RESOURCE_EXHAUSTED" in str(e):
-                    print("Rate limit hit, waiting 60 seconds...")
-                    time.sleep(60)
-                else:
-                    raise
-        else:
-            raise RuntimeError("Too many rate-limit failures. Re-run the script later; it will resume.")
-        print(f"Indexed {len(existing) + start + len(batch)}/{len(chunks)}")
-        time.sleep(pause)  # 20 chunks per 15 s is about 80 per minute
-    return db
+Hybrid search found the right source more often, but pushed some answer chunks out of the top 4. I also tried a MiniLM reranker and vector-weighted fusion on three failing questions. Neither reliably fixed them, so vector search remains the default.
 
+## Future work
 
-if __name__ == "__main__":
-    docs = load_pdfs()
-    chunks = chunk(docs)
-    build_index(chunks)
-    print("Done.")
-PS C:\Users\jithu10\OneDrive\Desktop\advanced-rag\rag-system> Get-Content requirements.txt
-langchain
-langchain-community
-langchain-text-splitters
-langchain-google-genai
-langchain-chroma
-chromadb
-pymupdf
-python-dotenv
-sentence-transformers
-PS C:\Users\jithu10\OneDrive\Desktop\advanced-rag\rag-system> 
+- Contextual retrieval
+- Web demo interface
