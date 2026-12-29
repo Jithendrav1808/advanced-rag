@@ -30,6 +30,14 @@ python rag\ingest.py
 python ask.py
 ```
 
+## Demo
+
+```powershell
+python -m streamlit run app.py
+```
+
+![Demo screenshot](demo.png)
+
 ## Retrieval experiments
 
 Tested on a 45-question benchmark.
@@ -44,4 +52,3 @@ Hybrid search found the right source more often, but pushed some answer chunks o
 ## Future work
 
 - Contextual retrieval
-- Web demo interface
